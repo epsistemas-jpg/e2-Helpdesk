@@ -13,8 +13,11 @@ const MAX_DESCRIPTION_LENGTH = 5000;
 async function suggestProblems(req, res) {
   try {
     const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
-    if (text.length < 3) return res.json({ suggestions: [], category: 'otro', source: 'local' });
-    return res.json(await suggestTicketProblems({ text }));
+    const description = typeof req.body?.description === 'string' ? req.body.description.trim() : '';
+    if (`${text} ${description}`.trim().length < 3) {
+      return res.json({ suggestions: [], category: 'otro', source: 'local' });
+    }
+    return res.json(await suggestTicketProblems({ text, description }));
   } catch (error) {
     console.error('Error generando sugerencias:', error.message);
     return res.json({ suggestions: [], category: 'otro', source: 'fallback' });

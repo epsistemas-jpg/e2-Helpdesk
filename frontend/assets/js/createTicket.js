@@ -34,53 +34,10 @@ window.alert = (message) => {
 
 };
 
-const LOCAL_PROBLEM_SUGGESTIONS = {
-    teclado: ["Teclado no responde", "Teclado escribe caracteres incorrectos", "Teclas del teclado están atascadas"],
-    mouse: ["Mouse no responde", "Mouse se mueve de forma intermitente", "No funciona el clic del mouse"],
-    internet: ["No hay conexión a internet", "Internet está lento o intermitente", "No puedo conectarme a la red Wi-Fi"],
-    correo: ["No puedo enviar correos", "No puedo recibir correos", "Outlook no abre o muestra un error"],
-    outlook: ["Outlook no abre", "Outlook no sincroniza los correos", "No puedo enviar correos desde Outlook"],
-    impresora: ["Impresora no imprime", "No puedo conectarme a la impresora", "La impresión sale con errores"],
-    toner: ["La impresora muestra poco tóner", "La impresión sale clara o con manchas", "Necesito cambiar el cartucho de tóner"],
-    tonner: ["La impresora muestra poco tóner", "La impresión sale clara o con manchas", "Necesito cambiar el cartucho de tóner"],
-    pantalla: ["Pantalla sin imagen", "Pantalla parpadea", "Monitor no enciende"],
-    acceso: ["No puedo acceder a un sistema", "Necesito solicitar un permiso", "Mi usuario está bloqueado"],
-    sap: ["SAP no abre o no inicia correctamente", "SAP muestra un error", "No puedo completar una tarea en SAP"],
-    "power bi": ["Power BI no carga el informe", "Power BI muestra un error", "No puedo actualizar un informe en Power BI"],
-    teams: ["Microsoft Teams no abre", "No puedo entrar a una reunión en Teams", "Teams no permite enviar mensajes"],
-    sharepoint: ["SharePoint no carga", "No puedo abrir un archivo en SharePoint", "SharePoint muestra un error"],
-    excel: ["Excel no abre", "Excel muestra un error al abrir el archivo", "No puedo guardar un archivo de Excel"],
-    word: ["Word no abre", "Word muestra un error", "No puedo guardar un documento de Word"]
-};
-
 function normalizeTitle(text) {
     return String(text || "").toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/\s+/g, " ").trim();
-}
-
-function getUnknownSoftwareSuggestions(text) {
-    const cleanText = String(text || "").trim().replace(/[.!?]+$/, "");
-    if (!cleanText) return [];
-    const subject = cleanText.replace(/^(problema con|error en|falla|fallo|no funciona|no abre)\s+/i, "").trim();
-    if (!subject) return [];
-    return [
-        `${subject}: no abre o no inicia correctamente`,
-        `${subject}: muestra un error al utilizarlo`,
-        `${subject}: dejó de funcionar o responde lentamente`,
-        `No puedo completar una tarea en ${subject}`
-    ];
-}
-
-function getLocalSuggestions(text) {
-    const normalized = normalizeTitle(text);
-    const matches = [...new Set(Object.entries(LOCAL_PROBLEM_SUGGESTIONS)
-        .filter(([keyword]) => normalized.includes(keyword))
-        .flatMap(([, suggestions]) => suggestions))];
-    if (matches.length < 5 && (normalized.length >= 4 || /programa|aplicacion|software|sistema|plataforma|modulo|app|no abre|error|falla|fallo|no funciona|no inicia|lento/.test(normalized))) {
-        matches.push(...getUnknownSoftwareSuggestions(text));
-    }
-    return [...new Set(matches)].slice(0, 5);
 }
 
 function getLocalCategory(text) {
@@ -234,8 +191,15 @@ function initEvents(){
     const suggestionsList = form.querySelector("#problemSuggestionsList");
     const suggestionCache = new Map();
     let lastSuggestionQuery = "";
+    let selectedSuggestion = "";
+    let suggestionsLocked = false;
     let suggestionTimer;
     let suggestionController;
+    const hideSuggestions = () => {
+        suggestionController?.abort();
+        suggestionsList?.replaceChildren();
+        if (suggestionsPanel) suggestionsPanel.hidden = true;
+    };
     const renderSuggestions = (suggestions = []) => {
         if (!suggestionsPanel || !suggestionsList) return;
         suggestionsList.replaceChildren();
@@ -245,12 +209,14 @@ function initEvents(){
             button.className = "problem-suggestion";
             button.textContent = suggestion;
             button.addEventListener("click", () => {
+                selectedSuggestion = suggestion;
+                suggestionsLocked = true;
                 if (title) {
                     title.value = suggestion;
-                    title.dispatchEvent(new Event("input", { bubbles: true }));
                     title.focus();
                 }
-                suggestionsPanel.hidden = true;
+                lastSuggestionQuery = "";
+                hideSuggestions();
             });
             suggestionsList.appendChild(button);
         });
@@ -260,26 +226,22 @@ function initEvents(){
         clearTimeout(suggestionTimer);
         suggestionTimer = setTimeout(async () => {
             const text = String(title?.value || "").trim();
-            if (text.length < 4) {
+            const descriptionText = String(description?.value || "").trim();
+            if (suggestionsLocked || `${text} ${descriptionText}`.trim().length < 4) {
                 lastSuggestionQuery = "";
-                return renderSuggestions([]);
+                return hideSuggestions();
             }
-            const cacheKey = text.toLowerCase().replace(/\s+/g, " ").trim();
+            const cacheKey = `${normalizeTitle(text)}|${normalizeTitle(descriptionText)}`;
             if (cacheKey === lastSuggestionQuery) return;
             lastSuggestionQuery = cacheKey;
-            const fallbackSuggestions = getLocalSuggestions(text);
-            const fallbackCategory = getLocalCategory(text);
-            // Mostrar una respuesta inmediata para que un nombre de programa
-            // desconocido nunca deje el formulario en estado de espera.
-            renderSuggestions(fallbackSuggestions);
-            if (suggestionsPanel) suggestionsPanel.hidden = false;
             const heading = suggestionsPanel?.querySelector(".suggestions-heading span");
-            if (heading) heading.textContent = fallbackSuggestions.length ? "Sugerencias disponibles" : "Analizando título...";
+            if (heading) heading.textContent = "Analizando este ticket...";
             const descriptionSuggestion = form.querySelector("#descriptionSuggestion");
             const descriptionSuggestionText = form.querySelector("#descriptionSuggestionText");
             if (descriptionSuggestion) descriptionSuggestion.hidden = true;
             const category = form.querySelector("#category");
             const categoryValue = form.querySelector("#categoryValue");
+            hideSuggestions();
             suggestionController?.abort();
             suggestionController = new AbortController();
             try {
@@ -296,7 +258,7 @@ function initEvents(){
                     });
                     try {
                         result = await Promise.race([
-                            api.post("/tickets/suggestions", { text }, { signal: suggestionController.signal }),
+                            api.post("/tickets/suggestions", { text, description: descriptionText }, { signal: suggestionController.signal }),
                             suggestionTimeout
                         ]);
                     } finally {
@@ -304,8 +266,12 @@ function initEvents(){
                     }
                     suggestionCache.set(cacheKey, result);
                 }
-                renderSuggestions(result.suggestions || []);
-                if (heading) heading.textContent = "Sugerencias disponibles";
+                if (!suggestionsLocked) {
+                    renderSuggestions(result.suggestions || []);
+                    if (heading) heading.textContent = result.suggestions?.length
+                        ? "Sugerencias basadas en este ticket"
+                        : "No hay sugerencias adicionales";
+                }
                 if (descriptionSuggestionText && result.descriptionSuggestion) {
                     descriptionSuggestionText.textContent = result.descriptionSuggestion;
                     if (descriptionSuggestion) descriptionSuggestion.hidden = false;
@@ -317,8 +283,8 @@ function initEvents(){
                 if (categoryValue && result.category) categoryValue.value = result.category;
             } catch (error) {
                 if (error.name !== "AbortError") {
-                    renderSuggestions(fallbackSuggestions);
-                    if (heading) heading.textContent = fallbackSuggestions.length ? "Sugerencias disponibles" : "Completa el título para sugerir problemas";
+                    hideSuggestions();
+                    if (heading) heading.textContent = "Completa la descripción para recibir orientación";
                     if (descriptionSuggestionText) {
                         descriptionSuggestionText.textContent = `Describe qué ocurre con “${text}”, desde cuándo sucede, a quién afecta y qué intentaste.`;
                         if (descriptionSuggestion) descriptionSuggestion.hidden = false;
@@ -326,6 +292,7 @@ function initEvents(){
                     if (description) {
                         description.placeholder = `Ej: Describe qué ocurre con “${text}”, desde cuándo sucede y qué intentaste.`;
                     }
+                    const fallbackCategory = getLocalCategory(`${text} ${descriptionText}`);
                     if (category && fallbackCategory) category.value = fallbackCategory;
                     if (categoryValue && fallbackCategory) categoryValue.value = fallbackCategory;
                     console.warn("Sugerencias no disponibles:", error.message);
@@ -333,7 +300,16 @@ function initEvents(){
             }
         }, 850);
     };
-    title?.addEventListener("input", loadSuggestions);
+    const handleSuggestionInput = () => {
+        const currentTitle = normalizeTitle(title?.value || "");
+        if (suggestionsLocked && currentTitle !== normalizeTitle(selectedSuggestion)) {
+            suggestionsLocked = false;
+            selectedSuggestion = "";
+        }
+        loadSuggestions();
+    };
+    title?.addEventListener("input", handleSuggestionInput);
+    description?.addEventListener("input", loadSuggestions);
 
     setupVoiceInputs(form, title, description);
 
