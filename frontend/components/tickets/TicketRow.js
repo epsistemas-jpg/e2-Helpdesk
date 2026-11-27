@@ -16,19 +16,19 @@ export function TicketRow(ticket) {
             data-assigned="${(ticket.assigned_name || "").toLowerCase()}"
         >
 
-            <td>#${ticket.id}</td>
+            <td data-label="ID">#${ticket.id}</td>
 
-            <td>${ticket.title}</td>
+            <td data-label="Título">${ticket.title}</td>
 
-            <td>${ticket.category}</td>
+            <td data-label="Categoría">${ticket.category}</td>
 
-            <td>${TicketPriorityBadge(ticket.priority)}</td>
+            <td data-label="Prioridad">${TicketPriorityBadge(ticket.priority)}</td>
 
-            <td>${ResolutionEstimate({ ticket, compact: true })}</td>
+            <td data-label="Tiempo estimado">${ResolutionEstimate({ ticket, compact: true })}</td>
 
-            <td>${TicketStatusBadge(ticket.status)}</td>
+            <td data-label="Estado">${TicketStatusBadge(ticket.status)}</td>
 
-            <td>
+            <td data-label="Asignado a">
                 ${
                     ticket.assigned_name
                         ? `
@@ -46,11 +46,11 @@ export function TicketRow(ticket) {
                 }
             </td>
 
-            <td>${ticket.reporter_name}</td>
+            <td data-label="Solicitante">${ticket.reporter_name}</td>
 
-            <td>${new Date(ticket.created_at).toLocaleDateString()}</td>
+            <td data-label="Fecha">${new Date(ticket.created_at).toLocaleDateString()}</td>
 
-            <td>
+            <td data-label="Acciones">
 
                 <button
                     class="view-ticket"

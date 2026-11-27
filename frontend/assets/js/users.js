@@ -62,7 +62,8 @@ async function renderUsers() {
 
                 <br>
 
-                <table class="ticket-table">
+                <div class="ticket-table-wrap users-table-wrap">
+                <table class="ticket-table users-table">
 
                     <thead>
 
@@ -83,13 +84,13 @@ async function renderUsers() {
 
                             <tr>
 
-                                <td>${user.name}</td>
+                                <td data-label="Nombre">${user.name}</td>
 
-                                <td class="user-email">${user.email}</td>
+                                <td data-label="Correo" class="user-email">${user.email}</td>
 
-                                <td>${user.office || "-"}</td>
+                                <td data-label="Oficina">${user.office || "-"}</td>
 
-                                <td>
+                                <td data-label="Rol">
 
                                     <select
                                         class="role-select"
@@ -115,7 +116,7 @@ async function renderUsers() {
 
                                 </td>
 
-                                <td>
+                                <td data-label="Estado">
 
                                     <span class="${user.active ? "status-open" : "status-closed"}">
 
@@ -125,7 +126,7 @@ async function renderUsers() {
 
                                 </td>
 
-                                <td>
+                                <td data-label="Acciones">
 
                                     <a
                                         class="btn-secondary history-user"
@@ -154,6 +155,7 @@ async function renderUsers() {
                     </tbody>
 
                 </table>
+                </div>
 
             </div>
         `

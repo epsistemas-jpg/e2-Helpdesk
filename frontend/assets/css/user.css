@@ -126,3 +126,14 @@
     .users-section-header{ align-items:stretch; flex-direction:column; }
     .users-add-button{ justify-content:center; }
 }
+
+@media(max-width:700px){
+    .users-section-header { margin-bottom:14px; }
+    .users-section-header h3 { font-size:20px; }
+    .users-section-header p { font-size:12px; line-height:1.45; }
+    .users-table td:nth-child(2) { color:#334155; font-size:12px; font-weight:600; }
+    .users-table .role-select,
+    .users-table .toggle-user,
+    .users-table .history-user { width:100%; min-width:0; }
+    .users-table td:last-child { display:grid; grid-template-columns:1fr; gap:8px; }
+}

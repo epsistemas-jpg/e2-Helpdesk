@@ -38,9 +38,9 @@ function templateMarkup(report, user) {
     const width = value => total ? Math.min(100, Math.round(Number(value || 0) / total * 100)) : 0;
     const status = (value, label, cls) => `<div class="template-bar"><div class="template-bar-title"><span>${label}</span><b>${value}</b></div><div class="template-track"><span class="${cls}" style="width:${width(value)}%"></span></div></div>`;
     const adminRows = user.role === "admin" && report.administrators.length
-        ? report.administrators.map((a, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(a.name)}</td><td>${escapeHtml(a.email)}</td><td>${a.resolved_count}</td><td>${a.assigned_count}</td></tr>`).join("")
+        ? report.administrators.map((a, i) => `<tr><td data-label="Puesto">${i + 1}</td><td data-label="Administrador">${escapeHtml(a.name)}</td><td data-label="Correo">${escapeHtml(a.email)}</td><td data-label="Resueltos / cerrados">${a.resolved_count}</td><td data-label="Asignados">${a.assigned_count}</td></tr>`).join("")
         : `<tr><td colspan="5">No hay administradores con actividad en este periodo.</td></tr>`;
-    const ticketRow = t => `<tr><td>${t.id}</td><td><strong>${escapeHtml(t.title)}</strong><small class="template-ticket-description">${escapeHtml(t.description || "Sin descripción")}</small></td><td>${escapeHtml(t.reporter_name || "-")}</td><td>${escapeHtml(t.status)}</td><td>${escapeHtml(t.priority)}</td><td>${escapeHtml(t.assigned_name || "Sin asignar")}</td><td>${new Date(t.created_at).toLocaleDateString()}</td></tr>`;
+    const ticketRow = t => `<tr><td data-label="#">${t.id}</td><td data-label="Ticket y descripción"><strong>${escapeHtml(t.title)}</strong><small class="template-ticket-description">${escapeHtml(t.description || "Sin descripción")}</small></td><td data-label="Solicitante">${escapeHtml(t.reporter_name || "-")}</td><td data-label="Estado">${escapeHtml(t.status)}</td><td data-label="Prioridad">${escapeHtml(t.priority)}</td><td data-label="Responsable">${escapeHtml(t.assigned_name || "Sin asignar")}</td><td data-label="Creado">${new Date(t.created_at).toLocaleDateString()}</td></tr>`;
     const ticketsPerPage = 6;
     const ticketPages = [];
     for (let index = 0; index < report.tickets.length; index += ticketsPerPage) {

@@ -384,6 +384,36 @@
   .report-controls .btn-primary, .report-export { grid-column:span 2; }
 }
 
+@media(max-width:700px){
+  .template-report { padding:0 0 24px; }
+  .template-report-header { align-items:stretch; flex-direction:column; gap:12px; }
+  .template-report-header h1 { font-size:18px; line-height:1.25; }
+  .template-report-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; white-space:normal; }
+  .template-report-actions > span { grid-column:1 / -1; }
+  .template-report-actions label input,
+  .template-report-actions button { width:100%; min-width:0; }
+  .template-report-actions button { min-height:40px; }
+  .template-kpis { grid-template-columns:repeat(2,1fr); }
+  .template-kpis > div { padding:14px 8px; border-left:0; border-top:1px solid #e2e5ea; }
+  .template-kpis > div:nth-child(-n+2) { border-top:0; }
+  .template-kpis small { min-height:30px; font-size:11px; }
+  .template-kpis span { font-size:32px; }
+  .template-grid2 { grid-template-columns:1fr; gap:12px; }
+  .template-card { padding:14px; }
+  .template-table-card .tablewrap { overflow:visible; }
+  .template-table-card table,
+  .template-table-card tbody,
+  .template-table-card tr { display:block; width:100%; }
+  .template-table-card table { min-width:0; }
+  .template-table-card thead { display:none; }
+  .template-table-card tbody { display:grid; gap:10px; }
+  .template-table-card tr { padding:7px; border:1px solid #e2e5ea; border-radius:12px; background:#fff; }
+  .template-table-card td { display:flex; flex-direction:column; gap:3px; padding:8px; border:0; overflow-wrap:anywhere; }
+  .template-table-card td::before { content:attr(data-label); color:#7b8394; font-size:10px; font-weight:700; text-transform:uppercase; }
+  .template-table-card td:nth-child(2) { color:#1c2230; font-weight:600; }
+  .template-ticket-description { max-width:none; }
+}
+
 .swal2-html-container{
     overflow-x: hidden !important;
 }
