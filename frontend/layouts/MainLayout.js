@@ -4,6 +4,7 @@ import { Storage } from "../utils/storage.js";
 import { logout } from "../utils/router.js";
 import { AssistantChat } from "../components/assistant/AssistantChat.js";
 import { initAssistantChat } from "../assets/js/assistantChat.js";
+import { MobileNav, initMobileNav } from "../components/mobileNav.js";
 
 export function renderLayout({
 
@@ -39,6 +40,8 @@ export function renderLayout({
     </div>
 
 </div>
+
+${MobileNav(active)}
 
 ${AssistantChat()}
 
@@ -76,6 +79,7 @@ function initLayoutEvents() {
     }
     if (headerLogoutBtn) headerLogoutBtn.addEventListener("click", logout);
     initAssistantChat();
+    initMobileNav();
 
     if (!window.__helpdeskEscapeHandler) {
         window.__helpdeskEscapeHandler = event => {

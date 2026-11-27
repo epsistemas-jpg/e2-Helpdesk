@@ -70,6 +70,8 @@ CONTENT
 body { min-width:0; }
 .content > #page-content { min-width:0; width:100%; }
 
+.mobile-nav { display:none; }
+
 /* Skeleton de navegación inspirado en una carga estructural, sin difuminar el contenido. */
 .navigation-skeleton {
     position:fixed;
@@ -117,10 +119,10 @@ body { min-width:0; }
 }
 
 @media(max-width:600px){
-    .content { padding:20px 14px; }
+    .content { padding:20px 14px calc(92px + env(safe-area-inset-bottom)); }
 }
 
 @media(max-width:420px){
-    .content { padding:16px 10px; }
+    .content { padding:16px 10px calc(88px + env(safe-area-inset-bottom)); }
 }
 
