@@ -66,6 +66,10 @@ CONTENT
 .main { background:#ffffff; }
 .content { padding:32px; background:#ffffff; min-height:0; overflow-x:hidden; overflow-y:auto; }
 
+/* El contenido debe poder encogerse sin crear scroll horizontal en toda la app. */
+body { min-width:0; }
+.content > #page-content { min-width:0; width:100%; }
+
 /* Skeleton de navegación inspirado en una carga estructural, sin difuminar el contenido. */
 .navigation-skeleton {
     position:fixed;
@@ -114,5 +118,9 @@ CONTENT
 
 @media(max-width:600px){
     .content { padding:20px 14px; }
+}
+
+@media(max-width:420px){
+    .content { padding:16px 10px; }
 }
 

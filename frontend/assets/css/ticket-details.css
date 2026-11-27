@@ -302,3 +302,18 @@
 .ticket-grid span { display:flex; align-items:center; gap:6px; }
 .ticket-grid span i { color:#818cf8; font-size:13px; }
 .ticket-grid .not-assigned { color:#94a3b8; font-style:italic; }
+
+@media(max-width:900px){
+    .ticket-details-container { grid-template-columns:1fr; }
+}
+
+@media(max-width:600px){
+    .ticket-card, .ticket-actions { padding:18px; }
+    .ticket-card-header { flex-direction:column; gap:14px; }
+    .ticket-card-header h3 { font-size:21px; overflow-wrap:anywhere; }
+    .ticket-badges { flex-wrap:wrap; }
+    .ticket-description { padding:15px; }
+    .ticket-description p { font-size:14px; overflow-wrap:anywhere; }
+    .ticket-attachment-grid { grid-template-columns:1fr; }
+    .ticket-grid { grid-template-columns:1fr; }
+}

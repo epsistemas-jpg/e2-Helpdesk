@@ -32,6 +32,7 @@ export function TicketTable(tickets = []) {
 
     return `
 
+        <div class="ticket-table-wrap">
         <table class="ticket-table">
 
             <thead>
@@ -69,6 +70,7 @@ export function TicketTable(tickets = []) {
             </tbody>
 
         </table>
+        </div>
 
     `;
 }

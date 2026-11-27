@@ -1,9 +1,9 @@
 export function AssistantChat() {
     return `
-        <button id="assistantLauncher" class="assistant-launcher" type="button" aria-label="Abrir asistente de soporte" title="Asistente de soporte">
+        <button id="assistantLauncher" class="assistant-launcher" type="button" aria-label="Abrir asistente de soporte" aria-expanded="false" title="Asistente de soporte">
             <i class="bi bi-stars"></i><span>Ayuda TI</span>
         </button>
-        <aside id="assistantPanel" class="assistant-panel" aria-label="Asistente de soporte" hidden>
+        <aside id="assistantPanel" class="assistant-panel" aria-label="Asistente de soporte" aria-hidden="true" hidden>
             <div class="assistant-panel-header">
                 <div class="assistant-brand-icon"><i class="bi bi-stars"></i></div>
                 <div><strong>Asistente de soporte</strong><span>Resuelve dudas y consulta tus tickets</span></div>

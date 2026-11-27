@@ -471,6 +471,22 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media(max-width:420px){
+    .ticket-form-banner { gap:9px; padding:16px 14px; }
+    .ticket-form-banner strong { font-size:14px; }
+    .ticket-form > .ticket-guidance,
+    .ticket-form > .form-group,
+    .ticket-form > .ticket-options-grid,
+    .ticket-form > .priority-ai-note,
+    .ticket-form > .remote-access-section,
+    .ticket-form > .actions { margin-left:14px; margin-right:14px; }
+    .ticket-form .form-group input,
+    .ticket-form .form-group textarea,
+    .ticket-form .form-group select { font-size:14px; }
+    .ticket-form textarea { min-height:125px; }
+    .ticket-help-card { padding:16px; }
+}
 .assigned-user{
     display:inline-flex;
     align-items:center;

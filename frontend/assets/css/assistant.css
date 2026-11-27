@@ -25,4 +25,16 @@
 .assistant-form input { min-width:0; flex:1; padding:11px 12px; border:1px solid #dbe3ef; border-radius:10px; outline:none; color:#0f172a; }
 .assistant-form input:focus { border-color:#818cf8; box-shadow:0 0 0 3px rgba(99,102,241,.12); }
 .assistant-form button { width:40px; border:0; border-radius:10px; background:#6366f1; color:#fff; cursor:pointer; }
-@media(max-width:600px){ .assistant-launcher{right:16px;bottom:16px;} .assistant-panel{right:16px;bottom:74px;} }
+@media(max-width:600px){
+  .assistant-launcher{right:14px;bottom:14px;min-height:44px;padding:0 14px;}
+  .assistant-panel{right:10px;left:10px;bottom:70px;width:auto;height:min(600px,calc(100dvh - 88px));max-height:calc(100dvh - 88px);border-radius:16px;}
+  .assistant-messages{padding:12px;}
+}
+
+@media(max-width:380px){
+  .assistant-launcher span{display:none;}
+  .assistant-launcher{width:46px;padding:0;justify-content:center;}
+  .assistant-panel-header{padding:13px;}
+  .assistant-panel-header span{display:none;}
+  .assistant-form{padding:9px;}
+}

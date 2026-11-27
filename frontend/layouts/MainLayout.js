@@ -77,6 +77,33 @@ function initLayoutEvents() {
     if (headerLogoutBtn) headerLogoutBtn.addEventListener("click", logout);
     initAssistantChat();
 
+    if (!window.__helpdeskEscapeHandler) {
+        window.__helpdeskEscapeHandler = event => {
+            if (event.key !== "Escape") return;
+
+            const openDropdown = document.querySelector("#headerUserDropdown.is-open");
+            if (openDropdown) {
+                openDropdown.classList.remove("is-open");
+                document.querySelector("#headerUserMenu")?.setAttribute("aria-expanded", "false");
+                openDropdown.setAttribute("aria-hidden", "true");
+            }
+
+            const assistantPanel = document.querySelector("#assistantPanel:not([hidden])");
+            if (assistantPanel) {
+                assistantPanel.hidden = true;
+                assistantPanel.setAttribute("aria-hidden", "true");
+                document.querySelector("#assistantLauncher")?.setAttribute("aria-expanded", "false");
+                document.querySelector("#assistantLauncher")?.focus();
+            }
+
+            document.querySelectorAll(".modal.active, [data-closable-dialog].is-open").forEach(dialog => {
+                dialog.classList.remove("active", "is-open");
+                dialog.setAttribute("aria-hidden", "true");
+            });
+        };
+        document.addEventListener("keydown", window.__helpdeskEscapeHandler);
+    }
+
     if (!window.__helpdeskContextMenuBlocked) {
         document.addEventListener("contextmenu", event => event.preventDefault());
         window.__helpdeskContextMenuBlocked = true;

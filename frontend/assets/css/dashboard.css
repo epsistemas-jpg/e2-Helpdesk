@@ -369,6 +369,21 @@
   .insight-action { width:100%; justify-content:center; }
 }
 
+@media(max-width:600px){
+  .section, .recent-activity-card, .insight-panel, .insight-status-panel, .report-chart-card { padding:16px; }
+  .stat-card { padding:18px; }
+  .stat-left h2 { font-size:30px; }
+  .stat-icon { width:52px; height:52px; font-size:22px; }
+  .recent-activity-header { gap:12px; }
+  .activity-row { grid-template-columns:34px minmax(0,1fr); gap:10px; }
+  .activity-status { grid-column:2; justify-self:start; }
+  .activity-title { align-items:flex-start; flex-direction:column; gap:3px; }
+  .report-toolbar { align-items:stretch; flex-direction:column; padding:16px; }
+  .report-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+  .report-controls label input, .report-controls .btn-primary, .report-export { width:100%; min-width:0; }
+  .report-controls .btn-primary, .report-export { grid-column:span 2; }
+}
+
 .swal2-html-container{
     overflow-x: hidden !important;
 }

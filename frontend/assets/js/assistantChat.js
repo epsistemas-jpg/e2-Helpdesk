@@ -46,9 +46,15 @@ export function initAssistantChat() {
     const quickActions = document.querySelector('#assistantQuickActions');
     if (!launcher || !panel || !close || !form || !input || !messages) return;
     const history = [];
-    const open = () => { panel.hidden = false; input.focus(); };
+    const setOpen = isOpen => {
+        panel.hidden = !isOpen;
+        panel.setAttribute('aria-hidden', String(!isOpen));
+        launcher.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) input.focus();
+    };
+    const open = () => setOpen(true);
     launcher.addEventListener('click', open);
-    close.addEventListener('click', () => { panel.hidden = true; });
+    close.addEventListener('click', () => setOpen(false));
     document.querySelectorAll('[data-open-assistant]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); open(); }));
     const ask = async question => {
         if (!question) return;
